@@ -9,13 +9,32 @@ import {
   sortByDate,
   setStartDate,
   setEndDate,
+  resetFilters,
 } from "../../store/filtersSlice";
+
+function parseLocalYMD(ymd) {
+  if (!ymd) return null;
+  const parts = ymd.split("-").map(Number);
+  if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+  return new Date(parts[0], parts[1] - 1, parts[2]);
+}
+
+function formatLocalYMD(date) {
+  if (!date) return "";
+  const yyyy = date.getFullYear();
+  const mm = String(date.getMonth() + 1).padStart(2, "0");
+  const dd = String(date.getDate()).padStart(2, "0");
+  return `${yyyy}-${mm}-${dd}`;
+}
 
 const ExpenseListFilters = () => {
   const filters = useSelector((state) => state.filters);
   const dispatch = useDispatch();
 
   const today = new Date();
+  const hasActiveFilters = Boolean(
+    filters.text || filters.startDate || filters.endDate
+  );
 
   return (
     <search className="content-container" aria-label="Filter expenses">
@@ -101,8 +120,8 @@ const ExpenseListFilters = () => {
           </svg>
           <DatePicker
             ariaLabelledBy="filter-start-label"
-            selected={filters.startDate ? new Date(filters.startDate) : null}
-            onChange={(date) => dispatch(setStartDate(date ? date.toISOString().split("T")[0] : ""))}
+            selected={parseLocalYMD(filters.startDate)}
+            onChange={(date) => dispatch(setStartDate(formatLocalYMD(date)))}
             maxDate={today}
             placeholderText="Start date"
             className="text-input text-input--date text-input--with-icon"
@@ -142,8 +161,8 @@ const ExpenseListFilters = () => {
           </svg>
           <DatePicker
             ariaLabelledBy="filter-end-label"
-            selected={filters.endDate ? new Date(filters.endDate) : null}
-            onChange={(date) => dispatch(setEndDate(date ? date.toISOString().split("T")[0] : ""))}
+            selected={parseLocalYMD(filters.endDate)}
+            onChange={(date) => dispatch(setEndDate(formatLocalYMD(date)))}
             maxDate={today}
             placeholderText="End date"
             className="text-input text-input--date text-input--with-icon"
@@ -165,6 +184,18 @@ const ExpenseListFilters = () => {
           )}
         </div>
       </div>
+
+      {hasActiveFilters && (
+        <div className="filters-meta">
+          <button
+            type="button"
+            className="button--link filters-meta__clear"
+            onClick={() => dispatch(resetFilters())}
+          >
+            Clear filters
+          </button>
+        </div>
+      )}
     </search>
   );
 };

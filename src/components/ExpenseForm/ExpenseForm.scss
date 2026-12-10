@@ -53,6 +53,27 @@
   }
 }
 
+.form__currency-wrap {
+  position: relative;
+}
+
+.form__currency-prefix {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: $text-muted;
+  font-size: 0.95rem;
+  font-weight: 500;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.form__currency-input {
+  padding-left: 32px !important;
+  font-variant-numeric: tabular-nums;
+}
+
 .form__date-wrap {
   position: relative;
 }

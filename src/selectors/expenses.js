@@ -1,4 +1,6 @@
 export default (expenses, { text, sortBy, startDate, endDate }) => {
+  const query = (text || "").trim().toLowerCase();
+
   return expenses
     .filter((expense) => {
       const expenseDate = new Date(expense.createdAt)
@@ -6,8 +8,9 @@ export default (expenses, { text, sortBy, startDate, endDate }) => {
         .split("T")[0];
       const startDateMatch = startDate ? expenseDate >= startDate : true;
       const endDateMatch = endDate ? expenseDate <= endDate : true;
-      const textMatch = expense.description
-        ? expense.description.toLowerCase().includes(text.toLowerCase())
+      const textMatch = query
+        ? (expense.description || "").toLowerCase().includes(query) ||
+          (expense.note || "").toLowerCase().includes(query)
         : true;
       return startDateMatch && endDateMatch && textMatch;
     })

@@ -26,6 +26,7 @@ const filtersSlice = createSlice({
     setEndDate: (state, action) => {
       state.endDate = action.payload;
     },
+    resetFilters: () => initialState,
   },
 });
 
@@ -35,6 +36,7 @@ export const {
   sortByAmount,
   setStartDate,
   setEndDate,
+  resetFilters,
 } = filtersSlice.actions;
 
 export default filtersSlice.reducer;

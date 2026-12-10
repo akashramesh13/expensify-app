@@ -71,3 +71,19 @@ input[type="search"]::-webkit-search-cancel-button {
     height: 14px;
   }
 }
+
+.filters-meta {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -0.9rem;
+  margin-bottom: 1rem;
+}
+
+.filters-meta__clear {
+  font-size: 0.8125rem;
+  color: $accent;
+
+  &:hover:not(:disabled) {
+    color: $accent-hover;
+  }
+}

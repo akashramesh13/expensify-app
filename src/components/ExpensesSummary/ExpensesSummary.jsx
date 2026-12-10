@@ -6,11 +6,15 @@ import selectExpensesTotal from "../../selectors/expenses-total";
 import { Link } from "react-router-dom";
 
 const ExpensesSummary = () => {
-  const visibleExpenses = useSelector((state) =>
-    selectExpenses(state.expenses, state.filters)
-  );
+  const allExpenses = useSelector((state) => state.expenses);
+  const filters = useSelector((state) => state.filters);
+  const visibleExpenses = selectExpenses(allExpenses, filters);
 
   const expenseCount = visibleExpenses.length;
+  const totalCount = allExpenses.length;
+  const isFiltered = Boolean(
+    filters.text || filters.startDate || filters.endDate
+  );
   const expensesTotal = selectExpensesTotal(visibleExpenses);
 
   const expenseWord = expenseCount === 1 ? "expense" : "expenses";
@@ -25,8 +29,14 @@ const ExpensesSummary = () => {
       <div className="content-container">
         <div className="page-header__content">
           <div>
-            <p className="page-header__eyebrow">
-              <span>{expenseCount}</span> {expenseWord}
+            <p className="page-header__summary">
+              <strong>{expenseCount}</strong> {expenseWord}
+              {isFiltered && totalCount !== expenseCount && (
+                <span className="page-header__filtered">
+                  {" "}
+                  of {totalCount}
+                </span>
+              )}
             </p>
             <h1 className="page-header__total">{formattedExpensesTotal}</h1>
           </div>

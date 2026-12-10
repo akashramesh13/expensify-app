@@ -47,7 +47,14 @@ root.render(<LoadingPage />);
 
 onAuthStateChanged(auth, (user) => {
   if (user) {
-    store.dispatch(login(user.uid));
+    store.dispatch(
+      login({
+        uid: user.uid,
+        displayName: user.displayName,
+        email: user.email,
+        photoURL: user.photoURL,
+      })
+    );
     store.dispatch(startSetExpenses()).then(() => {
       renderApp();
     });

@@ -16,6 +16,7 @@ const ExpenseForm = ({ expense, onSubmit }) => {
     expense ? new Date(expense.createdAt) : new Date()
   );
   const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const onAmountChange = (e) => {
     const value = e.target.value;
@@ -27,18 +28,22 @@ const ExpenseForm = ({ expense, onSubmit }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     const trimmedDescription = description.trim();
-    if (!trimmedDescription || !amount) {
-      setError("Please provide both a description and an amount.");
-    } else {
-      setError("");
-      onSubmit({
-        description: trimmedDescription,
-        amount: Math.round(parseFloat(amount) * 100),
-        createdAt: createdAt.getTime(),
-        note: note.trim(),
-      });
+    if (!trimmedDescription || !amount || parseFloat(amount) <= 0) {
+      setError("Please provide a valid description and amount greater than zero.");
+      return;
     }
+
+    setError("");
+    setIsSubmitting(true);
+    onSubmit({
+      description: trimmedDescription,
+      amount: Math.round(parseFloat(amount) * 100),
+      createdAt: createdAt.getTime(),
+      note: note.trim(),
+    });
   };
 
   return (
@@ -87,19 +92,24 @@ const ExpenseForm = ({ expense, onSubmit }) => {
       <div className="form__row">
         <div className="form__field">
           <label htmlFor="expense-amount" className="form__label">
-            Amount (INR) <span aria-hidden="true">*</span>
+            Amount <span aria-hidden="true">*</span>
           </label>
-          <input
-            id="expense-amount"
-            className="text-input"
-            value={amount}
-            onChange={onAmountChange}
-            type="text"
-            inputMode="decimal"
-            placeholder="0.00"
-            required
-            aria-invalid={error && !amount ? "true" : undefined}
-          />
+          <div className="form__currency-wrap">
+            <span className="form__currency-prefix" aria-hidden="true">
+              ₹
+            </span>
+            <input
+              id="expense-amount"
+              className="text-input form__currency-input"
+              value={amount}
+              onChange={onAmountChange}
+              type="text"
+              inputMode="decimal"
+              placeholder="0.00"
+              required
+              aria-invalid={error && (!amount || parseFloat(amount) <= 0) ? "true" : undefined}
+            />
+          </div>
         </div>
 
         <div className="form__field">
@@ -148,8 +158,8 @@ const ExpenseForm = ({ expense, onSubmit }) => {
       </div>
 
       <div className="form__actions">
-        <button type="submit" className="button">
-          Save Expense
+        <button type="submit" className="button" disabled={isSubmitting}>
+          {isSubmitting ? "Saving…" : "Save Expense"}
         </button>
         <Link className="button button--secondary" to="/dashboard">
           Cancel
