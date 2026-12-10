@@ -1,5 +1,5 @@
 import React from "react";
-import './ExpenseListFilters.scss';
+import "./ExpenseListFilters.scss";
 import { useSelector, useDispatch } from "react-redux";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
@@ -18,25 +18,56 @@ const ExpenseListFilters = () => {
   const today = new Date();
 
   return (
-    <div className="content-container">
+    <search className="content-container" aria-label="Filter expenses">
       <div className="input-group">
-        <div className="input-group__item input-group__item--with-icon input-group__item--with-clear">
-          <svg className="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <div className="input-group__item input-group__item--search input-group__item--with-icon input-group__item--with-clear">
+          <label htmlFor="filter-text" className="visually-hidden">
+            Search expenses
+          </label>
+          <svg
+            className="input-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
           <input
-            placeholder="Search"
+            id="filter-text"
+            placeholder="Search expenses…"
             className="text-input text-input--with-icon"
-            type="text"
+            type="search"
+            autoCorrect="off"
+            spellCheck={false}
             value={filters.text}
             onChange={(e) => dispatch(setTextFilter(e.target.value))}
           />
           {filters.text && (
-            <button className="input-clear-btn" onClick={() => dispatch(setTextFilter(""))}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            <button
+              type="button"
+              className="input-clear-btn"
+              onClick={() => dispatch(setTextFilter(""))}
+              aria-label="Clear search"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
             </button>
           )}
         </div>
+
         <div className="input-group__item">
+          <label htmlFor="filter-sort" className="visually-hidden">
+            Sort expenses
+          </label>
           <select
+            id="filter-sort"
             className="select"
             value={filters.sortBy}
             onChange={(e) => {
@@ -51,9 +82,25 @@ const ExpenseListFilters = () => {
             <option value="amount">Sort by Amount</option>
           </select>
         </div>
+
         <div className="input-group__item input-group__item--with-icon input-group__item--with-clear">
-          <svg className="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <svg
+            className="input-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
           <DatePicker
+            ariaLabelledBy="filter-start-label"
             selected={filters.startDate ? new Date(filters.startDate) : null}
             onChange={(date) => dispatch(setStartDate(date ? date.toISOString().split("T")[0] : ""))}
             maxDate={today}
@@ -61,15 +108,40 @@ const ExpenseListFilters = () => {
             className="text-input text-input--date text-input--with-icon"
             dateFormat="MMM d, yyyy"
           />
+          <span id="filter-start-label" className="visually-hidden">Start date</span>
           {filters.startDate && (
-            <button className="input-clear-btn" onClick={() => dispatch(setStartDate(""))}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            <button
+              type="button"
+              className="input-clear-btn"
+              onClick={() => dispatch(setStartDate(""))}
+              aria-label="Clear start date"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
             </button>
           )}
         </div>
+
         <div className="input-group__item input-group__item--with-icon input-group__item--with-clear">
-          <svg className="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <svg
+            className="input-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
           <DatePicker
+            ariaLabelledBy="filter-end-label"
             selected={filters.endDate ? new Date(filters.endDate) : null}
             onChange={(date) => dispatch(setEndDate(date ? date.toISOString().split("T")[0] : ""))}
             maxDate={today}
@@ -77,14 +149,23 @@ const ExpenseListFilters = () => {
             className="text-input text-input--date text-input--with-icon"
             dateFormat="MMM d, yyyy"
           />
+          <span id="filter-end-label" className="visually-hidden">End date</span>
           {filters.endDate && (
-            <button className="input-clear-btn" onClick={() => dispatch(setEndDate(""))}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            <button
+              type="button"
+              className="input-clear-btn"
+              onClick={() => dispatch(setEndDate(""))}
+              aria-label="Clear end date"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
             </button>
           )}
         </div>
       </div>
-    </div>
+    </search>
   );
 };
 

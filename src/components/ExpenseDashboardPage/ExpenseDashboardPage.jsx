@@ -4,13 +4,11 @@ import ExpenseListFilters from "../ExpenseListFilters/ExpenseListFilters";
 import ExpensesSummary from "../ExpensesSummary/ExpensesSummary";
 
 const ExpenseDashboardPage = () => (
-  <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
-    <div style={{ flex: 1 }}>
-      <ExpensesSummary />
-      <ExpenseListFilters />
-      <ExpenseList />
-    </div>
-  </div>
+  <main style={{ minHeight: "calc(100dvh - 52px)" }}>
+    <ExpensesSummary />
+    <ExpenseListFilters />
+    <ExpenseList />
+  </main>
 );
 
 export default ExpenseDashboardPage;

@@ -7,17 +7,17 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: $l-size;
+  gap: 1.5rem;
   background: $bg-main;
 }
 
 .loader__spinner {
-  width: 32px;
-  height: 32px;
-  border: 3px solid $border;
+  width: 30px;
+  height: 30px;
+  border: 2.5px solid $border;
   border-top-color: $accent;
   border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+  animation: spin 0.75s linear infinite;
 }
 
 @keyframes spin {
@@ -26,28 +26,30 @@
   }
 }
 
-// ─── Not Found Page ───
 .not-found {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: $m-size;
-  padding: $xl-size;
+  gap: 0.75rem;
+  padding: 2rem;
   background: $bg-main;
+  text-align: center;
 }
 
 .not-found__code {
-  font-size: 5rem;
-  font-weight: 800;
-  color: $accent;
-  letter-spacing: -0.05em;
+  font-family: var(--apple-display);
+  font-size: clamp(3.5rem, 8vw, 5rem);
+  font-weight: 600;
+  color: $text-main;
+  letter-spacing: -0.04em;
   line-height: 1;
+  margin: 0;
 }
 
 .not-found__message {
-  color: $text-muted;
-  font-size: 1.1rem;
-  margin-bottom: $m-size;
+  color: $text-secondary;
+  font-size: 1.05rem;
+  margin: 0 0 1rem;
 }

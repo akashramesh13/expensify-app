@@ -1,76 +1,117 @@
 @use '../../styles/theme' as *;
 
-// ─── Login Page ───
-.login {
+.login-page {
   min-height: 100dvh;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
   background: $bg-main;
-  padding: $l-size;
 }
 
-.login__card {
-  background: $bg-surface;
-  border: 1px solid $glass-border;
-  border-radius: $radius-lg;
-  padding: $xxl-size $xl-size;
-  text-align: center;
-  width: 100%;
-  max-width: 380px;
-  box-shadow: $shadow;
-}
+.login-page__top {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem 2rem;
 
-.login__logo {
-  margin-bottom: $l-size;
-  svg {
-    width: 64px;
-    height: 64px;
+  @media (max-width: 768px) {
+    padding: 0.75rem 1.25rem;
   }
 }
 
+.login {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1.25rem 4rem;
+}
+
+.login__card {
+  background: $bg-elevated;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: 2.5rem 2.25rem;
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: $shadow;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 14px;
+  border-radius: $radius-full;
+  background: $accent-subtle;
+  font-family: var(--apple-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: $accent;
+  margin-bottom: 0.9rem;
+  letter-spacing: -0.01em;
+}
+
 .login__title {
-  font-size: 1.75rem;
-  font-weight: 700;
-  margin-bottom: $s-size;
-  letter-spacing: -0.02em;
+  font-family: var(--apple-display);
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: $text-main;
+  margin: 0 0 0.45rem;
+  letter-spacing: -0.025em;
 }
 
 .login__tagline {
   color: $text-secondary;
-  font-size: 0.9rem;
-  margin-bottom: $xl-size;
+  font-size: 0.9375rem;
+  margin: 0 0 1.75rem;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.login__error {
+  width: 100%;
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: $danger;
+  background: rgba(255, 59, 48, 0.08);
+  border: 1px solid rgba(255, 59, 48, 0.2);
+  border-radius: 10px;
 }
 
 .login__google-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: $s-size;
+  gap: 0.7rem;
   width: 100%;
-  padding: 0.8rem $l-size;
+  min-height: 46px;
+  padding: 0.75rem 1.25rem;
   background: $bg-surface;
   border: 1px solid $border;
-  border-radius: $radius-md;
+  border-radius: 12px;
   color: $text-main;
+  font-family: var(--apple-text);
   font-size: 0.95rem;
   font-weight: 500;
-  cursor: pointer;
-  transition: all $transition;
+  letter-spacing: -0.01em;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 
-  &:hover {
+  &:hover:not(:disabled) {
     border-color: $border-hover;
     background: $bg-surface-hover;
-    box-shadow: $shadow-sm;
   }
 
-  &:active {
-    transform: scale(0.98);
+  &:active:not(:disabled) {
+    transform: scale(0.985);
   }
 
   svg {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     flex-shrink: 0;
   }
 }

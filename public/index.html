@@ -3,27 +3,44 @@
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="%PUBLIC_URL%/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="description" content="Expensify — Track your expenses effortlessly" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <title>Expensify</title>
-  </head>
-  <body>
     <script>
-      (function() {
+      (function () {
+        if (/Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent)) {
+          document.documentElement.classList.add("platform-apple");
+        }
         try {
-          var theme = localStorage.getItem("expensify-theme") || "theme-system";
-          if (theme === "theme-system") {
-            var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-            theme = prefersDark ? "theme-terminal" : "theme-light";
-          }
-          document.body.className = theme;
+          var stored = localStorage.getItem("expensify-theme");
+          if (stored === "theme-light") stored = "light";
+          else if (stored === "theme-terminal" || stored === "theme-catppuccin" || stored === "theme-dark") stored = "dark";
+          else if (stored === "theme-system") stored = "system";
+
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var resolved =
+            stored === "light" || stored === "dark"
+              ? stored
+              : prefersDark
+                ? "dark"
+                : "light";
+          document.documentElement.setAttribute("data-theme", resolved);
+          document.documentElement.style.colorScheme = resolved;
         } catch (e) {}
       })();
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Expensify</title>
+  </head>
+  <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
   </body>
