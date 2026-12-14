@@ -4,6 +4,7 @@ const ConfirmDialog = ({
   isOpen,
   onClose,
   onConfirm,
+  onSecondary,
   title,
   message,
   confirmText = "Confirm",
@@ -91,7 +92,10 @@ const ConfirmDialog = ({
           type="button"
           className="button button--secondary"
           autoFocus
-          onClick={() => dialogRef.current?.close()}
+          onClick={() => {
+            onSecondary?.();
+            dialogRef.current?.close();
+          }}
         >
           {cancelText}
         </button>

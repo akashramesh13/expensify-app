@@ -15,7 +15,7 @@ html {
 body {
   margin: 0;
   color: $text-main;
-  font-family: var(--apple-font);
+  font-family: var(--font-sans);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   font-size: 17px;
   line-height: 1.5;
@@ -84,7 +84,7 @@ a {
   background: $accent;
   color: #ffffff;
   border: none;
-  font-family: var(--apple-text);
+  font-family: var(--font-sans);
   font-size: 0.9375rem;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -178,7 +178,7 @@ a {
 }
 
 .page-header__title {
-  font-family: var(--apple-display);
+  font-family: var(--font-display);
   font-size: clamp(28px, 4vw, 36px);
   font-weight: 600;
   letter-spacing: -0.022em;
@@ -208,7 +208,7 @@ a {
   background: $input-bg;
   border: 1px solid $border;
   color: $text-main;
-  font-family: var(--apple-text);
+  font-family: var(--font-sans);
   font-size: 0.9375rem;
   font-weight: 400;
   padding: 0 0.85rem;
@@ -309,7 +309,7 @@ dialog.apple-dialog::backdrop {
 }
 
 .apple-dialog__title {
-  font-family: var(--apple-display);
+  font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -318,7 +318,7 @@ dialog.apple-dialog::backdrop {
 }
 
 .apple-dialog__message {
-  font-family: var(--apple-text);
+  font-family: var(--font-sans);
   font-size: 0.9rem;
   line-height: 1.45;
   color: $text-secondary;
@@ -358,7 +358,7 @@ dialog.apple-dialog::backdrop {
 }
 
 .react-datepicker {
-  font-family: var(--apple-text);
+  font-family: var(--font-sans);
   background-color: $bg-elevated;
   border: 1px solid $border;
   border-radius: 14px;

@@ -45,7 +45,7 @@
   padding: 4px 14px;
   border-radius: $radius-full;
   background: $accent-subtle;
-  font-family: var(--apple-text);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 600;
   color: $accent;
@@ -54,7 +54,7 @@
 }
 
 .login__title {
-  font-family: var(--apple-display);
+  font-family: var(--font-display);
   font-size: 1.85rem;
   font-weight: 600;
   color: $text-main;
@@ -94,7 +94,7 @@
   border: 1px solid $border;
   border-radius: 12px;
   color: $text-main;
-  font-family: var(--apple-text);
+  font-family: var(--font-sans);
   font-size: 0.95rem;
   font-weight: 500;
   letter-spacing: -0.01em;
