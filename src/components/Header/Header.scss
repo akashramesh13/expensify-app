@@ -19,7 +19,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: $glass-bg;
+    background: $header-bg;
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
     z-index: -1;
