@@ -5,8 +5,8 @@
   --spring-easing: cubic-bezier(0.16, 1, 0.3, 1);
   --smooth-easing: cubic-bezier(0.25, 1, 0.5, 1);
 
-  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
 
   // Light Palette (Default)
@@ -77,10 +77,6 @@
   }
 }
 
-html.platform-apple {
-  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
-}
 
 // SCSS Spacing & Layout Tokens
 $s-size: 0.75rem;
