@@ -3,7 +3,10 @@ import './LoadingPage.scss';
 
 const LoadingPage = () => (
   <div className="loader">
-    <div className="loader__spinner"></div>
+    <div className="loader-dots" role="status" aria-label="Loading">
+      <span /><span /><span />
+    </div>
+    <p className="loading-text">Loading</p>
   </div>
 );
 

@@ -95,10 +95,9 @@ const ThemeToggle = () => {
     const nextIndex = (order.indexOf(themeMode) + 1) % order.length;
     const nextMode = order[nextIndex];
     const currentResolved = getResolvedTheme(themeMode);
-    const nextResolved = getResolvedTheme(nextMode);
 
     const nudgeSeen = localStorage.getItem(LIGHT_NUDGE_KEY) === "1";
-    if (!nudgeSeen && (currentResolved === "dark" || nextResolved === "dark")) {
+    if (!nudgeSeen && currentResolved !== "dark" && nextMode === "dark") {
       setIsThemeModalOpen(true);
       return;
     }

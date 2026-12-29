@@ -159,7 +159,7 @@ const ExpenseForm = ({ expense, onSubmit }) => {
 
       <div className="form__actions">
         <button type="submit" className="button" disabled={isSubmitting}>
-          {isSubmitting ? "Saving…" : "Save Expense"}
+          {isSubmitting ? <span className="loader__spinner" role="status" aria-label="Saving" style={{display: "inline-block", width: 18, height: 18, borderColor: "currentColor", borderRightColor: "transparent"}} /> : "Save Expense"}
         </button>
         <Link className="button button--secondary" to="/dashboard">
           Cancel
