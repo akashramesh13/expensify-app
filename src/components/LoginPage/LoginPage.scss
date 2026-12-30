@@ -13,7 +13,7 @@
   padding: 1rem 2rem;
 
   @media (max-width: 768px) {
-    padding: 0.75rem 1.25rem;
+    padding: 12px;
   }
 }
 
@@ -29,7 +29,7 @@
   background: $bg-elevated;
   border: 1px solid $border;
   border-radius: $radius-lg;
-  padding: 2.5rem 2.25rem;
+  padding: clamp(28px, 7vw, 40px) clamp(16px, 5vw, 36px);
   text-align: center;
   width: 100%;
   max-width: 400px;
@@ -37,20 +37,6 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.login__badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 14px;
-  border-radius: $radius-full;
-  background: $accent-subtle;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: $accent;
-  margin-bottom: 0.9rem;
-  letter-spacing: -0.01em;
 }
 
 .login__title {
@@ -88,14 +74,14 @@
   justify-content: center;
   gap: 0.7rem;
   width: 100%;
-  min-height: 46px;
-  padding: 0.75rem 1.25rem;
+  min-height: 48px;
+  padding: 12px;
   background: $bg-surface;
   border: 1px solid $border;
-  border-radius: 12px;
+  border-radius: 980px;
   color: $text-main;
   font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-size: 15px;
   font-weight: 500;
   letter-spacing: -0.01em;
   transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;

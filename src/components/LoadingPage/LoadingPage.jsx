@@ -6,7 +6,6 @@ const LoadingPage = () => (
     <div className="loader-dots" role="status" aria-label="Loading">
       <span /><span /><span />
     </div>
-    <p className="loading-text">Loading</p>
   </div>
 );
 

@@ -80,22 +80,22 @@ a {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  background: $accent;
-  color: #ffffff;
+  background: $text-main;
+  color: $bg-main;
   border: none;
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 500;
   letter-spacing: -0.01em;
-  min-height: 40px;
+  min-height: 48px;
   padding: 0.55rem 1.25rem;
   border-radius: $radius-full;
   text-decoration: none;
   transition: background-color $transition, transform 0.15s ease;
 
   &:hover:not(:disabled) {
-    background: $accent-hover;
-    color: #ffffff;
+    background: $text-secondary;
+    color: $bg-main;
     transform: translateY(-0.5px);
   }
 
@@ -132,7 +132,7 @@ a {
   background: transparent;
   border: none;
   color: $text-secondary;
-  min-height: 34px;
+  min-height: 44px;
   padding: 0.4rem 0.85rem;
   border-radius: $radius-full;
   font-size: 0.875rem;
@@ -152,7 +152,7 @@ a {
 }
 
 .button--add {
-  min-height: 42px;
+  min-height: 48px;
   padding: 0.6rem 1.35rem;
 }
 
@@ -208,14 +208,13 @@ a {
   border: 1px solid $border;
   color: $text-main;
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 400;
   padding: 0 0.85rem;
-  border-radius: 10px;
+  border-radius: 12px;
   width: 100%;
   outline: none;
-  height: 40px;
-  min-height: 40px;
+  min-height: 48px;
   line-height: 1.25;
   box-sizing: border-box;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -331,7 +330,7 @@ dialog.apple-dialog::backdrop {
 
   button {
     flex: 1;
-    min-height: 42px;
+    min-height: 48px;
   }
 
   .apple-dialog__confirm--danger {

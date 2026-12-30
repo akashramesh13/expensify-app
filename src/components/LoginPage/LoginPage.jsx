@@ -25,7 +25,6 @@ const LoginPage = () => {
       </div>
       <main className="login">
         <div className="login__card">
-          <div className="login__badge">Personal Finance</div>
           <h1 className="login__title">Expensify</h1>
           <p className="login__tagline">Track your expenses effortlessly.</p>
           {error && (
@@ -40,7 +39,7 @@ const LoginPage = () => {
             disabled={isLoading}
           >
             {isLoading ? (
-              <div className="loader__spinner" style={{ width: "20px", height: "20px", borderWidth: "2px" }} />
+              <span className="loader__spinner" role="status" aria-label="Signing in" />
             ) : (
               <>
                 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

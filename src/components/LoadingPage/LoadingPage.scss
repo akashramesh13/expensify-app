@@ -12,12 +12,13 @@
 }
 
 .loader__spinner {
-  width: 30px;
-  height: 30px;
-  border: 2.5px solid $border;
-  border-top-color: $accent;
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
   border-radius: 50%;
-  animation: spin 0.75s linear infinite;
+  animation: spin 0.7s linear infinite;
 }
 
 @keyframes spin {
@@ -84,17 +85,5 @@
     opacity: 1;
   }
 }
-
-/* ── Label ── */
-.loading-text {
-  font-family: var(--font-sans);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  font-weight: 500;
-  color: var(--text-secondary);
-  user-select: none;
-}
-
 
 @media (prefers-reduced-motion: reduce) { .loader-dots span { animation: none; opacity: 1; } }

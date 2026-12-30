@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from "react";
-import ConfirmDialog from "../ConfirmDialog/ConfirmDialog";
 
 const STORAGE_KEY = "expensify-theme";
-const LIGHT_NUDGE_KEY = "expensify-light-nudge-seen";
 
 function normalizeStoredTheme(value) {
   if (value === "light" || value === "theme-light") return "light";
@@ -56,7 +54,6 @@ const ThemeToggle = () => {
   const [themeMode, setThemeMode] = useState(() =>
     normalizeStoredTheme(localStorage.getItem(STORAGE_KEY))
   );
-  const [isThemeModalOpen, setIsThemeModalOpen] = useState(false);
 
   const getResolvedTheme = (mode) => {
     if (mode === "light" || mode === "dark") return mode;
@@ -94,27 +91,8 @@ const ThemeToggle = () => {
       : ["system", "dark", "light"];
     const nextIndex = (order.indexOf(themeMode) + 1) % order.length;
     const nextMode = order[nextIndex];
-    const currentResolved = getResolvedTheme(themeMode);
-
-    const nudgeSeen = localStorage.getItem(LIGHT_NUDGE_KEY) === "1";
-    if (!nudgeSeen && currentResolved !== "dark" && nextMode === "dark") {
-      setIsThemeModalOpen(true);
-      return;
-    }
 
     setThemeMode(nextMode);
-  };
-
-  const handleChooseLightTheme = () => {
-    localStorage.setItem(LIGHT_NUDGE_KEY, "1");
-    setThemeMode("light");
-    setIsThemeModalOpen(false);
-  };
-
-  const handleChooseDarkTheme = () => {
-    localStorage.setItem(LIGHT_NUDGE_KEY, "1");
-    setThemeMode("dark");
-    setIsThemeModalOpen(false);
   };
 
   const labelMap = {
@@ -159,16 +137,6 @@ const ThemeToggle = () => {
         )}
       </button>
 
-      <ConfirmDialog
-        isOpen={isThemeModalOpen}
-        onClose={() => setIsThemeModalOpen(false)}
-        onConfirm={handleChooseLightTheme}
-        onSecondary={handleChooseDarkTheme}
-        title="Use Light Theme?"
-        message="Black ink on pure white paper reduces text halation, keeps typography sharper, and eases eye strain while reading. Still prefer dark mode? You can switch anytime."
-        confirmText="Use Light Theme"
-        cancelText="Use Dark Mode"
-      />
     </>
   );
 };
